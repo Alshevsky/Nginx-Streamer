@@ -1,0 +1,19 @@
+services:
+  nginx:
+    image: tiangolo/nginx-rtmp
+    ports:
+      - "1935:1935"   # RTMP
+      - "8080:80"     # HTTP (статус при использовании кастомного nginx.conf)
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  streamer:
+    build: .
+    depends_on:
+      nginx:
+        condition: service_started
+    environment:
+      STREAMER_CONFIG: /config/config.yaml
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+      - /home/video:/app/videos:ro
+    restart: unless-stopped

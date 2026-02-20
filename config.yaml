@@ -1,0 +1,22 @@
+# Конфигурация nginx RTMP стримера
+# Укажите пути к видеофайлам — для каждого запустится отдельный стрим
+
+rtmp:
+  host: nginx      # в Docker — имя сервиса; локально — localhost
+  port: 1935       # стандартный порт RTMP
+  app: live
+
+# Список стримов: по одному на каждый файл
+streams:
+  - video: ./videos/sc1LegkovoeVK-1VK-4.mp4
+    key: test   # ключ стрима (опционально — по умолчанию из имени файла)
+  # - video: ./videos/another.mp4
+  #   key: another
+
+# Параметры ffmpeg (опционально, можно не указывать — используются значения по умолчанию)
+ffmpeg:
+  video_bitrate: 2000k
+  maxrate: 2000k
+  bufsize: 4000k
+  preset: veryfast
+  audio_bitrate: 128k
